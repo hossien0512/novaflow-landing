@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaFlow OS – Multi-Purpose Growth Landing</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========
+       BASE
+    ========= */
+    * , *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --card-bg: #020617;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --accent-strong: #22c55e;
+      --text-main: #e5e7eb;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --shadow-soft: 0 40px 80px rgba(15, 23, 42, 0.9);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --nav-height: 72px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background:
+        radial-gradient(circle at top left, #22c55e22, transparent 40%),
+        radial-gradient(circle at bottom right, #06b6d422, transparent 40%),
+        var(--bg);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* =========
+       NAVBAR
+    ========= */
+    .navbar {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: linear-gradient(
+          120deg,
+          rgba(15, 23, 42, 0.9),
+          rgba(15, 23, 42, 0.65)
+        ),
+        radial-gradient(circle at top left, #22c55e20, transparent 55%);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: radial-gradient(circle at top left, #22c55e26, transparent 60%);
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #020617;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #e5e7eb;
+      background: rgba(148, 163, 184, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+        border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0% 0%, #bbf7d0, #22c55e);
+      color: #022c22;
+      box-shadow: 0 18px 38px rgba(22, 163, 74, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 40px rgba(22, 163, 74, 0.7);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    /* =========
+       HERO
+    ========= */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 26px;
+    }
+
+    .hero-main {
+      padding: 22px 22px 20px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, #22c55e24, transparent 60%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.82));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-soft);
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .hero-pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent-strong);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-card {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      min-width: 140px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-side {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top right, #22c55e24, transparent 60%),
+        linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.86));
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-side h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mini-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+      color: var(--text-soft);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-side-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Logos strip */
+    .logo-strip {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .logo-strip-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-soft);
+    }
+
+    .logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-pill {
+      padding: 6px 12px;
+      font-size: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* =========
+       SECTIONS
+    ========= */
+    .section {
+      margin-top: 40px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .section-header span.tag {
+      display: inline-flex;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    /* Use cases */
+    .grid-3 {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, #22c55e16, transparent 55%),
+        rgba(15, 23, 42, 0.96);
+      padding: 16px 16px 14px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.8);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card ul li {
+      margin-bottom: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-soft);
+    }
+
+    /* Features */
+    .grid-2 {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .feature-item h3 {
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+
+    .feature-item p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .feature-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .small-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-soft);
+    }
+
+    /* Founder / personal */
+    .founder-card {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #22c55e, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 26px;
+      color: #020617;
+      border: 2px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .founder-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    /* Product highlights */
+    .highlights-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .highlight {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .highlight strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .price-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.97);
+      padding: 16px 16px 14px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.9);
+      position: relative;
+    }
+
+    .price-card.highlight {
+      border-color: rgba(34, 197, 94, 0.8);
+      background: radial-gradient(circle at top, #22c55e33, transparent 55%),
+        linear-gradient(150deg, rgba(15, 23, 42, 0.98), rgba(6, 78, 59, 0.95));
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .price-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .price-main {
+      margin: 4px 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .price-caption {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .price-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Testimonial & FAQ */
+    .quote-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, #22c55e18, transparent 55%),
+        rgba(15, 23, 42, 0.96);
+      padding: 16px 16px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .quote-card p {
+      margin: 0 0 8px;
+    }
+
+    .quote-author {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      margin-top: 14px;
+    }
+
+    .faq-item {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .faq-item h4 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    /* CTA Final */
+    .cta-final {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top left, #22c55e22, transparent 60%),
+        rgba(15, 23, 42, 0.98);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .cta-final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-note {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #e5e7eb;
+    }
+
+    /* =========
+       RESPONSIVE
+    ========= */
+    @media (max-width: 860px) {
+      .navbar {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-side {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 16px 10px 36px;
+      }
+
+      .hero-main {
+        padding: 18px 14px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .cta-final {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-left">
+        <a href="#top" class="brand-pill">
+          <span class="brand-logo">N</span>
+          <div class="brand-text">
+            <span class="brand-name">NovaFlow OS</span>
+            <span class="brand-tagline">Multi-purpose launch system</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#use-cases">Use cases</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#pricing" class="btn btn-ghost">View pricing</a>
+        <a href="#contact" class="btn btn-primary">Book a build</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-main">
+          <div class="hero-pill">
+            <span class="dot"></span>
+            <span>One landing page. Four use cases. Built like it’s 2035.</span>
+          </div>
+
+          <h1>
+            A single landing page<br />
+            that works for <span class="accent">SaaS, studios, creators</span>
+            and products.
+          </h1>
+
+          <p class="hero-subtitle">
+            NovaFlow OS is a multi-purpose landing layout I use to launch SaaS apps,
+            business websites, personal brands, and product pages — all with one clean,
+            fast, responsive structure.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#pricing" class="btn btn-primary">
+              🚀 See launch packages
+            </a>
+            <a href="#use-cases" class="btn btn-ghost">
+              View use cases
+            </a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="meta-card">
+              <span class="meta-label">Best fit for</span>
+              <span class="meta-value">SaaS, agencies, solo founders</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Typical turnaround</span>
+              <span class="meta-value">1–3 days per launch</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <h2>What this layout can become</h2>
+          <div class="pill-row">
+            <span class="mini-pill">SaaS landing</span>
+            <span class="mini-pill">Business homepage</span>
+            <span class="mini-pill">Creator portfolio</span>
+            <span class="mini-pill">Product page</span>
+          </div>
+          <p class="hero-side-note">
+            The same core structure can be re-skinned for different brands, niches,
+            and products — while keeping development fast and maintainable.
+          </p>
+        </aside>
+      </section>
+
+      <!-- LOGO STRIP -->
+      <section class="logo-strip">
+        <div class="logo-strip-label">Structure inspired by</div>
+        <div class="logo-row">
+          <div class="logo-pill">Modern SaaS dashboards</div>
+          <div class="logo-pill">Agency landing pages</div>
+          <div class="logo-pill">Personal portfolios</div>
+          <div class="logo-pill">Product launch sites</div>
+        </div>
+      </section>
+
+      <!-- USE CASES -->
+      <section class="section" id="use-cases">
+        <div class="section-header">
+          <span class="tag">Use cases</span>
+          <h2>One layout, four different stories</h2>
+          <p>Same core structure, different hero copy, visuals, and CTA.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>SaaS & tools</h3>
+            <p>Turn NovaFlow into a clean launchpad for your app or platform.</p>
+            <ul>
+              <li>Hero with product shot & KPI highlights</li>
+              <li>Feature grid with benefits, not just features</li>
+              <li>Workflow section to show “how it works”</li>
+              <li>Pricing + FAQ for faster decisions</li>
+            </ul>
+            <span class="chip">SaaS / APIs / dashboards</span>
+          </article>
+
+          <article class="card">
+            <h3>Business & studio websites</h3>
+            <p>Use the structure as a homepage for agencies, studios, and services.</p>
+            <ul>
+              <li>Services section with 3–6 key offers</li>
+              <li>Client logos & social proof</li>
+              <li>About / founder highlight block</li>
+              <li>Contact CTA wired to a form</li>
+            </ul>
+            <span class="chip">Agencies / service businesses</span>
+          </article>
+
+          <article class="card">
+            <h3>Personal + product hybrid</h3>
+            <p>Position yourself and your product on the same page.</p>
+            <ul>
+              <li>Personal intro + skills & stack</li>
+              <li>Feature cards for your product</li>
+              <li>Offer or package-based pricing</li>
+              <li>“Work with me” CTA for clients</li>
+            </ul>
+            <span class="chip">Creators / indie hackers</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section" id="features">
+        <div class="section-header">
+          <span class="tag">Structure & UX</span>
+          <h2>Built like a 2035-ready landing system</h2>
+          <p>Reusable building blocks instead of one-off chaos.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card feature-item">
+            <h3>Modern, modular layout</h3>
+            <p>
+              Sections are built as clear modules: hero, features, workflow, pricing,
+              testimonials, FAQ, and final CTA — easy to mix, remove, or extend.
+            </p>
+            <div class="feature-tag-row">
+              <span class="small-pill">Component-based layout</span>
+              <span class="small-pill">Clean typography</span>
+              <span class="small-pill">Dark theme</span>
+            </div>
+          </div>
+
+          <div class="card feature-item">
+            <h3>Fast, responsive, and readable</h3>
+            <p>
+              The page is mobile-first and tested on desktop, tablet, and phones,
+              so it feels consistent whether you send paid traffic or organic leads.
+            </p>
+            <div class="feature-tag-row">
+              <span class="small-pill">Mobile-first</span>
+              <span class="small-pill">Performance-focused</span>
+              <span class="small-pill">Vercel-ready</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOUNDER / PERSONAL -->
+      <section class="section">
+        <div class="section-header">
+          <span class="tag">Personal layer</span>
+          <h2>Designed to also work as a mini-portfolio</h2>
+          <p>Blend your story with the product you are launching.</p>
+        </div>
+
+        <div class="card">
+          <div class="founder-card">
+            <div class="avatar">H</div>
+            <div>
+              <h3 style="margin:0 0 4px;font-size:15px;">Hossien Harby</h3>
+              <p style="margin:0 0 6px;font-size:13px;color:var(--text-muted);">
+                Front-end & WordPress developer using NovaFlow OS to ship clean,
+                modern landings for serious founders.
+              </p>
+              <div class="founder-meta">
+                HTML, CSS, JS, WordPress, Elementor · Landing pages, dashboards, SaaS UI
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT HIGHLIGHTS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="tag">Product layer</span>
+          <h2>What a NovaFlow launch page usually includes</h2>
+          <p>Enough structure to look serious, not bloated.</p>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight">
+            <strong>Hero + value props</strong>
+            Clear headline, subtext, and call-to-action tailored to your offer.
+          </div>
+          <div class="highlight">
+            <strong>Feature & benefits grid</strong>
+            3–6 feature cards that talk about outcomes, not buzzwords.
+          </div>
+          <div class="highlight">
+            <strong>Workflow / “How it works”</strong>
+            Timeline or 3-step process to make the project feel predictable.
+          </div>
+          <div class="highlight">
+            <strong>Pricing & FAQ</strong>
+            Simple pricing tiers plus answers to objections your leads already have.
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section class="section" id="pricing">
+        <div class="section-header">
+          <span class="tag">Pricing</span>
+          <h2>Launch packages built around serious projects</h2>
+          <p>We can start lean and grow into something bigger when it works.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Starter Launch</h3>
+            <p class="price-main">$120</p>
+            <p class="price-caption">
+              Single landing page based on NovaFlow OS, tailored copy and sections.
+            </p>
+            <ul class="price-list">
+              <li>1 page, 5–7 sections</li>
+              <li>Mobile-first and responsive</li>
+              <li>Basic on-page SEO setup</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost">Start with Starter</a>
+          </article>
+
+          <article class="price-card highlight">
+            <div class="badge">Most chosen</div>
+            <h3>Growth Launch</h3>
+            <p class="price-main">$240</p>
+            <p class="price-caption">
+              Landing page + extra sections for case studies, blog or resources.
+            </p>
+            <ul class="price-list">
+              <li>Up to 2 pages</li>
+              <li>Extra sections or components</li>
+              <li>Copy refinement + light UX tweaks</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Book Growth Launch</a>
+          </article>
+
+          <article class="price-card">
+            <h3>Partner Launch</h3>
+            <p class="price-main">$400+</p>
+            <p class="price-caption">
+              Ongoing collaboration to iterate, test, and refine your funnel.
+            </p>
+            <ul class="price-list">
+              <li>Multi-step funnels</li>
+              <li>Multiple variants & experiments</li>
+              <li>Longer-term collaboration</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost">Discuss a custom scope</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- TESTIMONIAL + FAQ -->
+      <section class="section">
+        <div class="section-header">
+          <span class="tag">Trust</span>
+          <h2>Built for people who care about quality</h2>
+          <p>Not for “just throw something online” projects.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="quote-card">
+            <p>
+              “This is the kind of landing page I wish more founders launched with:
+              focused, structured, and actually understandable on the first scroll.”
+            </p>
+            <div class="quote-author">— Internal feedback from early reviewers</div>
+          </div>
+
+          <div>
+            <div class="faq-grid">
+              <div class="faq-item">
+                <h4>How fast can we launch?</h4>
+                <p>Typical builds take 1–3 days once content and direction are clear.</p>
+              </div>
+              <div class="faq-item">
+                <h4>Do you only build in English?</h4>
+                <p>No — I can structure the page in English first and then adapt to other languages.</p>
+              </div>
+              <div class="faq-item">
+                <h4>Can this connect to my existing stack?</h4>
+                <p>Yes. NovaFlow can be implemented in static HTML, WordPress, or modern frameworks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / CTA -->
+      <section class="section" id="contact">
+        <div class="cta-final">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:18px;">
+              Ready to use NovaFlow OS for your next launch?
+            </h2>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">
+              Send a short brief or link to your current project and I’ll reply with a
+              clear plan, price, and timeline.
+            </p>
+          </div>
+
+          <div class="cta-final-actions">
+            <a href="mailto:hhrby4272@gmail.com" class="btn btn-primary">
+              ✉️ Email: hhrby4272@gmail.com
+            </a>
+            <a href="#top" class="btn btn-ghost">
+              Back to top ↑
+            </a>
+          </div>
+
+          <div class="cta-note">
+            Built and deployed like the landing pages I ship for clients — no fluff, just a clean base to grow from.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> NovaFlow OS — concept by Hussien Harby</div>
+      <div>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+  </html>
